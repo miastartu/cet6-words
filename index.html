@@ -1044,13 +1044,36 @@ h1, h2, h3, p { margin: 0; }
     <noscript><p class="panel noscript">请在浏览器中启用 JavaScript 以开始练习。</p></noscript>
   </main>
 
-  <footer class="frame footer" id="site-footer">
-    <span id="source-credit">词库来源：miastartu| 定制网页/英语答疑请加wx：15317246139</span>
+    <footer class="frame footer" id="site-footer">
+    <div style="text-align: center; width: 100%;">
+      <span id="source-credit">词库来源：miastartu| 定制网页/英语答疑请加wx：15317246139</span>
+    </div>
+    
+    <button id="buy-coffee-btn" class="coffee-btn">
+      <span>☕</span> 请我喝杯咖啡
+    </button>
+
     <div class="footer-links">
       <span>各档案的学习记录保存在当前浏览器</span>
       <a id="offline-link" href="./" download="六级阅读词汇打卡.html">下载离线版</a>
     </div>
   </footer>
+
+  <!-- 赞赏弹窗 Modal -->
+  <div id="coffee-modal" class="coffee-modal">
+    <div class="coffee-card">
+      <button class="coffee-close" id="coffee-close-btn">×</button>
+      <!-- 这里用 Emoji 替代了头像，绝不裂图 -->
+      <div style="font-size: 48px; line-height: 1; margin-bottom: 12px; text-shadow: 0 4px 8px rgba(0,0,0,0.1);">☕</div>
+      
+      <h3>Buy me a coffee</h3>
+      <p>如果这个网页帮你省下了宝贵的时间<br>欢迎请我喝杯咖啡，支持我持续迭代</p>
+      
+      <img src="./coffee.png" alt="赞赏码" class="coffee-qr">
+      
+      <span class="coffee-tip-text" id="coffee-tip">微信扫码打赏</span>
+    </div>
+  </div>
 
   <div class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></div>
   <dialog id="lesson" aria-labelledby="lesson-title"></dialog>
@@ -3931,5 +3954,35 @@ document.body.addEventListener("contextmenu", event => {
 });
 
   </script>
+  <script>
+  // --- 赞赏弹窗逻辑 ---
+  const coffeeBtn = document.getElementById('buy-coffee-btn');
+  const coffeeModal = document.getElementById('coffee-modal');
+  const coffeeClose = document.getElementById('coffee-close-btn');
+  const coffeeTip = document.getElementById('coffee-tip');
+
+  if (coffeeBtn) {
+    const isWeChat = /micromessenger/i.test(navigator.userAgent);
+    if (isWeChat) {
+      coffeeTip.textContent = '长按识别二维码，请我喝杯咖啡 ☕';
+    } else {
+      coffeeTip.textContent = '微信扫码请我喝杯咖啡 ☕';
+    }
+
+    coffeeBtn.addEventListener('click', () => {
+      coffeeModal.classList.add('is-open');
+    });
+
+    coffeeClose.addEventListener('click', () => {
+      coffeeModal.classList.remove('is-open');
+    });
+    
+    coffeeModal.addEventListener('click', (e) => {
+      if (e.target === coffeeModal) {
+        coffeeModal.classList.remove('is-open');
+      }
+    });
+  }
+</script>
 </body>
 </html>
